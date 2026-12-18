@@ -19,9 +19,26 @@ def scan_folder(folder_path):
 
             extension = os.path.splitext(file)[1].lower()
 
-            print(f"{file} -> {extension}")
+            category = get_file_category(extension)
+            print(f"{file} -> {category}")
 
 
 folder_path = input("Enter folder path: ")
 
 scan_folder(folder_path)
+file_categories = { 
+    "Images": [".jpg", ".jpeg", ".png"],
+    "Documents": [".pdf", ".docx", ".txt"],
+    "Videos": [".mp4", ".mkv"],
+    "Audio": [".mp3", ".wav"],
+    "Code": [".py", ".java"]
+}
+
+def get_file_category(file_extension):
+    for category, extensions in file_categories.items():
+        if file_extension in extensions:
+            return category
+
+    return "Others"
+
+
